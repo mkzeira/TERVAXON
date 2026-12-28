@@ -17,6 +17,8 @@ Objetivo: pegar uma ROM pronta (Google AOSP GSI Android 15 QPR2) e deixá-la com
 - `branding\TERVAXON-Wallpaper.apk` — utilitário assinado com debug key que aplica o wallpaper TERVAXON no boot/lançamento (Android 15 não tem `cmd wallpaper set`).
 - `branding\make_bootanimation.py` — gera o bootanimation limpo (36 frames, 12 fps, logo + barra de progresso).
 - `branding\tervaxon-update.ps1` — puxa a Release mais recente de `mkzeira/TERVAXON`, valida SHA-256 e (com `-Flash`) grava no celular; ver `RELEASE.md`.
+- `assets\TervaxonUpdater.apk` + `branding\TERVAXON-Updater-src\` — app `TERVAXON Updater` embutido como priv-app na GSI; consulta a API do GitHub, valida SHA-256 e instala o OTA via `RecoverySystem` (TWRP).
+- `GSI\TERVAXON-OTA-v1.0.zip` — pacote OTA com `system.img` + `vbmeta.img` + `updater-script` para TWRP.
 - `assets\` — `bootanimation.zip`, `wallpaper-1080x1920.png`, `icon-tervaxon-512.png`.
 - `legacy-x86\` — tentativa anterior (Android-x86/VirtualBox) arquivada e **não** é o caminho atual.
 

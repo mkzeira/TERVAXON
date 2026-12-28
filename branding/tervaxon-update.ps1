@@ -21,7 +21,8 @@ if (-not $item) { throw "Asset '$asset' nao encontrado na release $($rel.tag_nam
 $shaItem = $rel.assets | Where-Object { $_.name -eq "SHA256SUMS" } | Select-Object -First 1
 $expected = $null
 if ($shaItem) {
-  $sums = (Invoke-WebRequest -Uri $shaItem.browser_download_url -UseBasicParsing).Content
+  $resp = Invoke-WebRequest -Uri $shaItem.browser_download_url -UseBasicParsing
+  $sums = if ($resp.Content -is [byte[]]) { [System.Text.Encoding]::UTF8.GetString($resp.Content) } else { [string]$resp.Content }
   $line = $sums -split "`n" | Where-Object { $_ -match [regex]::Escape($asset) } | Select-Object -First 1
   if ($line -and $line -match "([0-9a-fA-F]{64})") { $expected = $Matches[1].ToLower() }
 }

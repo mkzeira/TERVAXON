@@ -1,6 +1,8 @@
 # Publicar TERVAXON no GitHub (updates)
 
-Repo: `https://github.com/mkzeira/TERVAXON` (publico, branch `main`, atualmente vazio).
+Repo: `https://github.com/mkzeira/TERVAXON` (publico, branch `main`).
+Release publicada: **v1.0** — `https://github.com/mkzeira/TERVAXON/releases/tag/v1.0`
+Assets: `TERVAXON-GSI-arm64.img`, `TERVAXON-OTA-v1.0.zip`, `vbmeta.img`, `SHA256SUMS`.
 
 ## 1. Publicar uma Release
 1. Gere as imagens: `branding\apply_branding_gsi.ps1 -Arch arm64` (e `-Arch x86_64` se quiser).
@@ -30,4 +32,11 @@ As imagens e a VM trazem em `/system/build.prop`:
 - `ro.tervaxon.update.repo=mkzeira/TERVAXON`
 - `ro.tervaxon.update.url=https://api.github.com/repos/mkzeira/TERVAXON/releases/latest`
 
-Isso identifica a origem das atualizacoes. Para **atualizar automaticamente dentro do celular** (app `Updater` + TWRP), o proximo passo e embutir um priv-app na GSI que le essas props, baixa o OTA da Release e chama `RecoverySystem.installPackage()`.
+Isso identifica a origem das atualizacoes.
+O app **TERVAXON Updater** (`/system/priv-app/TervaxonUpdater`, com `android.permission.RECOVERY` via `privapp-permissions-tervaxon.xml`) ja esta embutido nas imagens: ele consulta a Release latest, confere o SHA-256 do `TERVAXON-OTA-v1.0.zip` e chama `RecoverySystem.installPackage()` (requer TWRP/custom recovery no celular).
+
+## Publicar uma versao nova (v1.1, etc.)
+1. Atualize `ro.tervaxon.version` em `branding\rebrand_gsi.sh` e `branding\apply_branding_vm.ps1`.
+2. Regenere imagens: `branding\apply_branding_gsi.ps1 -Arch arm64` e `python branding\make_ota_zip.py`.
+3. Atualize `GSI\SHA256SUMS` e `GSI\build-info.txt`, commit no `main`.
+4. Crie nova Release `v1.1` e anexe os 4 assets. O Updater e o `tervaxon-update.ps1` passam a ver a nova versao automaticamente.

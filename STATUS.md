@@ -17,8 +17,10 @@ VM de teste no notebook: AVD TERVAXON-VM (Android Emulator, x86_64, -writable-sy
 
 Legado x86/Android-x86/VirtualBox: arquivado em legacy-x86\ (nao usar)
 
-Update repo: mkzeira/TERVAXON (props ro.tervaxon.update.* + branding\tervaxon-update.ps1)
-SHA256SUMS: GSI\SHA256SUMS (para GitHub Release)
+Update repo: mkzeira/TERVAXON — Release v1.0 PUBLICADA (https://github.com/mkzeira/TERVAXON/releases/tag/v1.0)
+Assets: TERVAXON-GSI-arm64.img, TERVAXON-OTA-v1.0.zip, vbmeta.img, SHA256SUMS
+App Updater embutido (/system/priv-app/TervaxonUpdater, permissao RECOVERY) + branding\tervaxon-update.ps1
+Validado: Updater consultou a Release v1.0 e exibiu SHA-256 do OTA; script PC detectou versao atual.
 
 Documentacao completa: TERVAXON-GSI.md, RELEASE.md
 Scripts: branding\rebrand_gsi.sh, apply_branding_gsi.ps1, apply_branding_vm.ps1
