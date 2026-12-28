@@ -1,0 +1,28 @@
+TERVAXON build info
+Data: 2026-12-28
+Base: Google AOSP GSI Android 15 QPR2 BP1A.250405.005.C1
+
+arm64 (celular):
+  arquivo: TERVAXON-GSI-arm64.img
+  bytes: 1899589632
+  sha256: aa0dfe4562ceb208fba48d5fab7dc712951ed21b61e45e5d18893e1d3c5bb8d4
+  base: aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip
+  base sha256: 61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7
+
+x86_64 (teste no notebook):
+  arquivo: TERVAXON-GSI-x86_64.img
+  bytes: 2078965760
+  sha256: 47b3e75efd8fd1fdff80286c0ecf591723804dba908f1e4a5407696c892fa105
+  base: aosp_x86_64-exp-BP1A.250405.005.C1-13151952-12978bf9.zip
+  base sha256: 12978BF94C1E8DFEE598941641DF2AA73D29A0F967CC00F4F36B87AC1ED77BF2
+
+vbmeta.img:
+  bytes: 4096
+  sha256: B3281C527ECF2A6A743B37F5B9E118F492D2038E0A82E6777D292D1C5B42601A
+
+OTA TWRP (para app Updater):
+  arquivo: TERVAXON-OTA-v1.0.zip
+  bytes: 1899595170
+  sha256: 620810d3234cb5027d21c4fbaa5a6d4a7fdf592a7a2ea6e9ff4239297bf6cb1f
+
+Script: branding/rebrand_gsi.sh (via branding/apply_branding_gsi.ps1 no WSL TERVAXON-Linux)

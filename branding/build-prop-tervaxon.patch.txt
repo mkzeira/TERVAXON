@@ -1,0 +1,17 @@
+# TERVAXON identidade (nivel B) - valores para build.prop
+ro.product.brand=TERVAXON
+ro.product.manufacturer=TERVAXON
+ro.product.model=TERVAXON
+ro.product.name=tervaxon
+ro.product.device=tervaxon
+ro.build.product=tervaxon
+ro.product.system.brand=TERVAXON
+ro.product.system.manufacturer=TERVAXON
+ro.product.system.model=TERVAXON
+ro.product.system.name=tervaxon
+ro.product.system.device=tervaxon
+ro.product.vendor.brand=TERVAXON
+ro.product.vendor.manufacturer=TERVAXON
+ro.product.vendor.model=TERVAXON
+ro.product.vendor.name=tervaxon
+ro.product.vendor.device=tervaxon

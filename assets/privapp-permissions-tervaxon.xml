@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+  <privapp-permissions package="com.tervaxon.updater">
+    <permission name="android.permission.RECOVERY"/>
+    <permission name="android.permission.WAKE_LOCK"/>
+  </privapp-permissions>
+</permissions>
